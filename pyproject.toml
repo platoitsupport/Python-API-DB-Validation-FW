@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=75.8", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platoit-python-api-db-validation-suite"
+version = "1.0.0"
+description = "Python API contract and PostgreSQL persistence validation framework"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.32,<3",
+    "sqlalchemy>=2.0,<3",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "allure-pytest>=2.15,<3",
+    "pytest>=8.4,<9",
+    "pytest-html>=4.1,<5",
+    "ruff>=0.12,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--alluredir=allure-results",
+    "--clean-alluredir",
+    "--html=pytest-report.html",
+    "--self-contained-html",
+]
+markers = [
+    "api: tests that exercise the HTTP API",
+    "db: tests that verify PostgreSQL state",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
